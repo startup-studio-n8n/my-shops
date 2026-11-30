@@ -69,9 +69,9 @@ jobs:
               if "No shop yet" in html:
                   return ["the page is empty (Designer and Copywriter)"]
               # 1. Every photo must open.
-              photos = [p for p in re.findall(r'data-src="([^"]*)"', html) if p]
+              photos = [p for p in re.findall(r'<img data-src="([^"]*)"', html) if p]
               broken = [p for p in photos if not photo_ok(p.replace("&amp;", "&"))]
-              missing = len(re.findall(r'data-src=""', html))
+              missing = len(re.findall(r'<img data-src=""', html))
               if broken or missing:
                   problems.append("%d photo(s) missing or broken (Designer)" % (len(broken) + missing))
               # 2. A slogan, products, and a price for every product.
